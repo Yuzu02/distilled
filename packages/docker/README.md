@@ -24,20 +24,20 @@ const program = Effect.gen(function* () {
 
 const Live = Layer.mergeAll(
   NodeHttpClient.layerNodeHttpOptions({ socketPath: "/var/run/docker.sock" }),
-  Docker.fromApiKey({ apiBaseUrl: "http://localhost" }),
+  Docker.fromApiKey({}),
 );
 
 program.pipe(Effect.provide(Live), Effect.runPromise).then(console.log);
 ```
 
-With no version in `apiBaseUrl`, the daemon uses its own API version. To pin one, add it to the URL: `http://localhost/v1.56`.
+The SDK defaults to Docker Engine API v1.57, matching its generated spec. An explicit `apiBaseUrl` is used as supplied.
 
 ## Auth
 
 The local socket needs no credentials. `Docker.CredentialsFromEnv` reads two optional variables:
 
 - `DOCKER_API_KEY`: sent as `Authorization: Bearer`, for a daemon behind a proxy that checks it.
-- `DOCKER_API_BASE_URL`: defaults to `http://localhost/v1.56`.
+- `DOCKER_API_BASE_URL`: defaults to `http://localhost/v1.57`.
 
 ## Binary bodies
 
